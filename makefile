@@ -38,7 +38,7 @@ windows:
 	mkdir -p $(build)/windows
 	GOOS=windows GOARCH=amd64 CGO_ENABLED=0   go build -o $(build)/windows/xray.exe -trimpath -ldflags "-s -w -buildid=" ./main
 	upx $(build)/windows/xray.exe
-	
+
 osx:
 	mkdir -p $(build)/osx
 	GOOS=darwin CGO_ENABLED=0   go build -o $(build)/osx/xray -trimpath -ldflags "-s -w -buildid=" ./main
@@ -51,3 +51,5 @@ auto:
 down:
 	mkdir -p $(build)
 	echo ">>> Download latest geoip.dat"
+	curl -L -o geoip.dat https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat
+	curl -L -o geosite.dat https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat
